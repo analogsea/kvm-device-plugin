@@ -30,8 +30,9 @@ impl Fixture {
         fs::write(home.join("gitconfig"), "").unwrap();
         let fixture = Self { _dir: dir, home, work };
 
-        fixture.git(Path::new("."), &["init", "-q", "--bare", remote.to_str().unwrap()]);
-        fixture.git(Path::new("."), &["init", "-q", "-b", "main", fixture.work.to_str().unwrap()]);
+        fixture.run_in(Path::new("."), &["init", "-q", "--bare", remote.to_str().unwrap()]);
+        fixture
+            .run_in(Path::new("."), &["init", "-q", "-b", "main", fixture.work.to_str().unwrap()]);
         fixture.run(&["remote", "add", "origin", remote.to_str().unwrap()]);
         let hook = fixture.work.join(".git/hooks/pre-push");
         fs::write(
@@ -67,7 +68,11 @@ impl Fixture {
     }
 
     fn run(&self, args: &[&str]) -> Output {
-        let output = self.git(&self.work, args);
+        self.run_in(&self.work, args)
+    }
+
+    fn run_in(&self, dir: &Path, args: &[&str]) -> Output {
+        let output = self.git(dir, args);
         assert!(
             output.status.success(),
             "git {args:?}: {}",
