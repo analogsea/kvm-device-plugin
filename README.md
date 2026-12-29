@@ -163,8 +163,8 @@ mise run hooks:install
 mise run check
 ```
 
-Before pushing, create a nonempty private deny-list at `~/.config/kvm-device-plugin/deny-list`.
-Use one private term per line; blank lines and `#` comments are ignored. Keep this file outside Git and CI.
+Before pushing, make sure a nonempty private deny-list is available at `~/.config/kvm-device-plugin/deny-list`.
+Use one private term per line; blank lines and `#` comments are ignored. Keep the plaintext out of Git and CI.
 A missing, unreadable or empty list blocks pushes. The hook also requires Git and the pinned Gitleaks scanner.
 
 The [publication guard](tools/publication-guard/README.md) checks outgoing history and ref names before a push.
