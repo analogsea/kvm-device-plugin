@@ -5,7 +5,7 @@ against a deny-list of private terms and a secret scanner, and blocks the push o
 
 ## The deny-list
 
-The list lives at `~/.config/kvm-device-plugin/deny-list`, outside every repository, and is never published. Each
+The plaintext list lives outside Git at `~/.config/kvm-device-plugin/deny-list` and is never published. Each
 non-blank line is one term; lines starting with `#` are comments. Terms are fixed strings, matched case-insensitively
 anywhere in the scanned text. A missing, unreadable or empty list blocks every push.
 
